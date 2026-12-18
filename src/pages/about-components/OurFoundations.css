@@ -1,0 +1,87 @@
+
+.foundations {
+  padding: 75px 4%;
+  background: #fffdfb;
+}
+
+.foundations-heading span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #80766c;
+}
+
+.foundations-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 56px;
+  font-weight: 400;
+  margin: 12px 0 38px;
+  color: #211c19;
+}
+
+.foundations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.foundation-card {
+  background: #f8f5f0;
+  border: 1px solid #e5ded5;
+  border-radius: 22px;
+  padding: 48px 30px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.foundation-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+}
+
+.foundation-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  background: #f3ede4;
+  color: #b99a6b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.foundation-card h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.foundation-card p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: #554d46;
+}
+
+@media (max-width: 900px) {
+  .foundations-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .foundations {
+    padding: 50px 5%;
+  }
+
+  .foundations-heading h2 {
+    font-size: 40px;
+  }
+
+  .foundations-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

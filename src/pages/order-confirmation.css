@@ -1,0 +1,182 @@
+.order-conf-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 40px 60px;
+  text-align: center;
+}
+
+.order-conf-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #2d6a4f;
+  color: #fff;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.order-conf-page h1 {
+  font-size: 28px;
+  letter-spacing: 4px;
+  color: #211916;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.order-conf-subtitle {
+  font-size: 15px;
+  color: #5c4f47;
+  margin: 0 0 32px;
+  line-height: 1.6;
+}
+
+.order-conf-details {
+  background: #f7f3ef;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.order-conf-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #e4ddd7;
+}
+
+.order-conf-info-row:last-child {
+  border-bottom: none;
+}
+
+.order-conf-info-row span {
+  font-size: 14px;
+  color: #81756d;
+  letter-spacing: 1px;
+}
+
+.order-conf-info-row strong {
+  font-size: 14px;
+  color: #211916;
+}
+
+.order-conf-items {
+  text-align: left;
+  margin-bottom: 32px;
+}
+
+.order-conf-items h2 {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #211916;
+  font-weight: 700;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e4ddd7;
+}
+
+.order-conf-item {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e4ddd7;
+}
+
+.order-conf-item img {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.order-conf-item-info {
+  flex: 1;
+}
+
+.order-conf-item-info h3 {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+
+.order-conf-item-info p {
+  font-size: 12px;
+  color: #81756d;
+  margin: 0 0 4px;
+}
+
+.order-conf-item-info strong {
+  font-size: 14px;
+  color: #211916;
+}
+
+.order-conf-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.order-conf-link-btn {
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  border: 1px solid #ddd6d0;
+  color: #211916;
+  transition: all 0.2s;
+}
+
+.order-conf-link-btn:hover {
+  border-color: #211916;
+  background: #f5f1ed;
+}
+
+.order-conf-link-btn.primary {
+  background: #211916;
+  color: #fff;
+  border-color: #211916;
+}
+
+.order-conf-link-btn.primary:hover {
+  opacity: 0.88;
+}
+
+.order-conf-note {
+  font-size: 12px;
+  color: #a89c94;
+  letter-spacing: 1px;
+}
+
+.order-conf-empty {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.order-conf-empty h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.order-conf-link {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #211916;
+  color: #fff;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .order-conf-page { padding: 20px 16px 40px; }
+  .order-conf-actions { flex-direction: column; }
+}

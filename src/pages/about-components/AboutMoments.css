@@ -1,0 +1,69 @@
+
+.about-moments {
+  position: relative;
+  min-height: 500px;
+  width: 100%;
+
+  background-image: url('/about-moments.jpg');
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px 20px;
+}
+
+.moments-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.moments-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 770px;
+  width: 100%;
+
+  background: #f5eee9;
+  border-radius: 25px;
+
+  padding: 48px 55px;
+  text-align: center;
+}
+
+.moments-content h2 {
+  font-family: Georgia, serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #211c19;
+  margin-bottom: 22px;
+}
+
+.moments-content p {
+  font-size: 19px;
+  line-height: 1.7;
+  color: #5d554e;
+}
+
+@media (max-width: 768px) {
+  .about-moments {
+    min-height: 420px;
+  }
+
+  .moments-content {
+    padding: 35px 22px;
+  }
+
+  .moments-content h2 {
+    font-size: 34px;
+  }
+
+  .moments-content p {
+    font-size: 16px;
+  }
+}
