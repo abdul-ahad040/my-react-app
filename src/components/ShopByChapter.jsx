@@ -1,29 +1,31 @@
 
 import { useNavigate } from "react-router-dom";
+const getImagePath = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 const chapters = [
   {
     title: "New Arrivals",
     description: "Fresh drops from our latest production",
-    image: "/chapter-new-arrivals.jpg",
+    image: getImagePath("/chapter-new-arrivals.jpg"),
     className: "chapter-large"
   },
   {
     title: "Unstitched",
     description: "Fabric-first sets with premium finishing",
-    image: "/chapter-unstitched.jpg",
+    image: getImagePath("/chapter-unstitched.jpg"),
     className: ""
   },
   {
     title: "Ready to Wear",
     description: "Effortless pret outfits for everyday",
-    image: "/chapter-ready-to-wear.jpg",
+    image: getImagePath("/chapter-ready-to-wear.jpg"),
     className: ""
   },
   {
     title: "Formal",
     description: "Embellished edits for occasions",
-    image: "/chapter-formal.jpg",
+    image: getImagePath("/chapter-formal.jpg"),
     className: ""
   }
 ];

@@ -1,27 +1,29 @@
+const getImagePath = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 const fabrics =[
  {  name: "Lawn",
     description: "Breathable cotton fabric, perfect for everyday elegance",
-    image: "/products/fabric-karandi.jpg" 
+    image: getImagePath("/products/fabric-karandi.jpg")
  },
  {
     name: "Silk",
     description: "Lightweight, fluid, and delicately sheer",
-    image: "/products/fabric-silk.jpg"
+    image: getImagePath("/products/fabric-silk.jpg")
  },
  {
     name: "Chiffon",
     description: "Lustrous weaves for timeless occasion wear",
-    image: "/products/fabric-chiffon.jpg"
+    image: getImagePath("/products/fabric-chiffon.jpg")
  },
   {
     name: "Cotton",
     description: "Soft, breathable staples for everyday comfort",
-    image: "/products/fabric-cotton.jpg",
+    image: getImagePath("/products/fabric-cotton.jpg"),
   },
   {
     name: "Karandi",
     description: "Textured cotton with subtle woven detail",
-    image: "/products/fabric-karandi.jpg",
+    image: getImagePath("/products/fabric-karandi.jpg"),
   },
 ];
 

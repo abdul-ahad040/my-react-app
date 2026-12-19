@@ -1,6 +1,7 @@
 
 import { useNavigate } from "react-router-dom";
-
+const getImagePath = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 function FabricEdit() {
   const navigate = useNavigate();
 
@@ -9,7 +10,7 @@ function FabricEdit() {
 
       {/* Background Image */}
       <img
-        src="/fabric-edit.jpg"
+        src={getImagePath("/fabric-edit.jpg")}
         alt="Qissa Wear Fabric Collection"
         className="fabric-background"
       />

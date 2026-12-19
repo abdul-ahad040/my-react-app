@@ -1,4 +1,5 @@
-
+const getImagePath = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 import './OurStory.css';
 
 function OurStory() {
@@ -7,7 +8,7 @@ function OurStory() {
 
       <div className="story-image">
         <img
-          src="/our-story.jpg"
+          src={getImagePath("/our-story.jpg")}
           alt="Qissa Pakistani Fashion Collection"
         />
       </div>

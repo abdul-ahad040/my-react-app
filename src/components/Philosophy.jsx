@@ -1,6 +1,7 @@
 
 import { useNavigate } from "react-router-dom";
-
+const getImagePath = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 function Philosophy() {
   const navigate = useNavigate();
   const benefits = [
@@ -33,7 +34,7 @@ function Philosophy() {
 
         <div className="philosophy-image">
           <img
-            src="/philosophy.jpg"
+            src={getImagePath("/philosophy.jpg")}
             alt="Qissa Wear fashion collection"
           />
         </div>

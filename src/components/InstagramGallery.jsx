@@ -1,11 +1,12 @@
-
+const getImagePath = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 const instagramImages = [
-  "/instagram-1.jpg",
-  "/instagram-2.jpg",
-  "/instagram-3.jpg",
-  "/instagram-4.jpg",
-  "/instagram-5.jpg",
-  "/instagram-6.jpg",
+  getImagePath("/instagram-1.jpg"),
+  getImagePath("/instagram-2.jpg"),
+  getImagePath("/instagram-3.jpg"),
+  getImagePath("/instagram-4.jpg"),
+  getImagePath("/instagram-5.jpg"),
+  getImagePath("/instagram-6.jpg"),
 ];
 
 function InstagramGallery() {
