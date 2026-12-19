@@ -5,5 +5,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig(({ command }) => ({
   plugins: [react()],
- base: '/my-react-app/',
+  base: command === 'serve' ? '/' : '/my-react-app/',
 }))
