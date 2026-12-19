@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-
+const getImagePath = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 function Navbar() {
   return (
     <nav className="navbar">
@@ -38,7 +39,7 @@ function Navbar() {
             {/* Third Column */}
             <div className="mega-feature">
               <img
-                src="/new-season.jpg"
+                src={getImagePath("/new-season.jpg")}
                 alt="New Season Collection"
               />
 
@@ -85,7 +86,7 @@ function Navbar() {
             {/* Third Column */}
             <div className="mega-feature">
               <img
-                src="/new-season.jpg"
+                src={getImagePath("/new-season.jpg")}
                 alt="New Season Collection"
               />
 
@@ -116,7 +117,7 @@ function Navbar() {
             </div>
             <div className="mega-feature">
               <img
-                src="/new-season.jpg"
+                src={getImagePath("/new-season.jpg")}
                 alt="New Season Collection"
               />
 
