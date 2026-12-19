@@ -6,7 +6,7 @@ function Header() {
   const { cartCount, wishlist, openCart } = useCart();
 
   return (
-    <header>
+    <header className="header">
       <div className="header-search" onClick={() => navigate("/explore")} style={{ cursor: "pointer" }}>
         <span>
           <svg

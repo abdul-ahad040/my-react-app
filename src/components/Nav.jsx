@@ -1,142 +1,117 @@
-import { Link } from 'react-router-dom';
-const getImagePath = (path) =>
-  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
+import { useState } from "react";
+import { Link } from "react-router-dom";
+
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
+
+  const toggleDropdown = (name) => {
+    setActiveDropdown(activeDropdown === name ? null : name);
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setActiveDropdown(null);
+  };
+
   return (
     <nav className="navbar">
-      <ul className="nav-links">
 
-        {/* WOMEN MEGA MENU */}
-        <li className="mega-dropdown">
-          <Link to="/explore">WOMEN <span>⌄</span></Link>
+      <button
+        className="mobile-menu-btn"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle navigation menu"
+        aria-expanded={menuOpen}
+      >
+        {menuOpen ? "✕" : "☰"}
+      </button>
+
+      <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
+
+        {/* WOMEN */}
+        <li className={`mega-dropdown ${activeDropdown === "women" ? "open" : ""}`}>
+          <Link className="desktop-nav-link" to="/">
+            WOMEN
+          </Link>
+
+          <button
+            className="mobile-dropdown-btn"
+            onClick={() => toggleDropdown("women")}
+          >
+            WOMEN <span>{activeDropdown === "women" ? "−" : "+"}</span>
+          </button>
 
           <div className="mega-menu">
-
-            {/* First Column */}
             <div className="mega-column">
-              <h4>CATEGORIES</h4>
-             <Link to="/explore">New Arrivals</Link>
-<Link to="/explore">Unstitched</Link>
-<Link to="/explore">Ready to Wear</Link>
-<Link to="/explore">Formal</Link>
-<Link to="/explore">Festive</Link>
-<Link to="/explore">Bottoms</Link>
-<Link to="/explore">Shawls</Link>
-<Link to="/explore">Accessories</Link>
+              <h4>SHOP</h4>
+              <Link to="/new-arrivals" onClick={closeMenu}>New Arrivals</Link>
+              <Link to="/unstitched" onClick={closeMenu}>Unstitched</Link>
+              <Link to="/ready-to-wear" onClick={closeMenu}>Ready to Wear</Link>
+              <Link to="/formal" onClick={closeMenu}>Formal</Link>
+              <Link to="/festive" onClick={closeMenu}>Festive</Link>
             </div>
+          </div>
+        </li>
 
-            {/* Second Column */}
+        {/* COLLECTIONS */}
+        <li className={`mega-dropdown ${activeDropdown === "collections" ? "open" : ""}`}>
+          <Link className="desktop-nav-link" to="/collections">
+            COLLECTIONS
+          </Link>
+
+          <button
+            className="mobile-dropdown-btn"
+            onClick={() => toggleDropdown("collections")}
+          >
+            COLLECTIONS <span>{activeDropdown === "collections" ? "−" : "+"}</span>
+          </button>
+
+          <div className="mega-menu">
             <div className="mega-column">
               <h4>COLLECTIONS</h4>
-             <Link to="/explore">Summer Collection</Link>
-<Link to="/explore">Winter Collection</Link>
-<Link to="/explore">Eid Collection</Link>
-<Link to="/explore">Wedding Collection</Link>
-<Link to="/explore">Best Sellers</Link>
-<Link to="/explore">Trending</Link>
+              <Link to="/summer" onClick={closeMenu}>Summer</Link>
+              <Link to="/winter" onClick={closeMenu}>Winter</Link>
+              <Link to="/eid" onClick={closeMenu}>Eid</Link>
+              <Link to="/wedding" onClick={closeMenu}>Wedding</Link>
             </div>
-
-            {/* Third Column */}
-            <div className="mega-feature">
-              <img
-                src={getImagePath("/new-season.jpg")}
-                alt="New Season Collection"
-              />
-
-              <h3>New Season Edit</h3>
-
-              <p>
-                Explore our latest arrivals with premium
-                fabric finishes.
-              </p>
-
-              <Link to="/explore">SHOP NOW →</Link>
-            </div>
-
           </div>
         </li>
 
- <li className="mega-dropdown">
-          <Link to="/explore">COLLECTIONS <span>⌄</span></Link>
+        {/* FABRICS */}
+        <li className={`mega-dropdown ${activeDropdown === "fabrics" ? "open" : ""}`}>
+          <Link className="desktop-nav-link" to="/fabrics">
+            FABRICS
+          </Link>
+
+          <button
+            className="mobile-dropdown-btn"
+            onClick={() => toggleDropdown("fabrics")}
+          >
+            FABRICS <span>{activeDropdown === "fabrics" ? "−" : "+"}</span>
+          </button>
 
           <div className="mega-menu">
-
-            {/* First Column */}
             <div className="mega-column">
-              <h4>Seasonal</h4>
-             
-              <Link to="/explore">Winter Collection</Link>
-<Link to="/explore">Summer Collection</Link>
-<Link to="/explore">Eid Collection</Link>
-<Link to="/explore">Wedding Collection</Link>
-            
+              <h4>FABRICS</h4>
+              <Link to="/lawn" onClick={closeMenu}>Lawn</Link>
+              <Link to="/linen" onClick={closeMenu}>Linen</Link>
+              <Link to="/cotton" onClick={closeMenu}>Cotton</Link>
             </div>
-
-            {/* Second Column */}
-            <div className="mega-column">
-              <h4>Featured</h4>
-              
-              
-
-<Link to="/explore">NEW ARRIVALS</Link>
-<Link to="/explore">Best Sellers</Link>
-<Link to="/explore">Trending</Link>
-            </div>
-
-            {/* Third Column */}
-            <div className="mega-feature">
-              <img
-                src={getImagePath("/new-season.jpg")}
-                alt="New Season Collection"
-              />
-
-              <h3>New Season Edit</h3>
-
-              <p>
-                Explore our latest arrivals with premium
-                fabric finishes.
-              </p>
-
-              <Link to="/explore">SHOP NOW →</Link>
-            </div>
-
           </div>
         </li>
-         <li className="mega-dropdown">
-            <Link to="/explore">FABRICS <span>⌄</span></Link>
-           <div className="mega-menu">
 
-           <div className="mega-column">
-              <h4>BY FABRIC</h4>
-              <Link to="/explore">Lawn</Link>
-<Link to="/explore">Silk</Link>
-<Link to="/explore">Khaddar</Link>
-<Link to="/explore">Karandi</Link>
-<Link to="/explore">Cotton</Link>
-<Link to="/explore">Chiffon</Link>
-            </div>
-            <div className="mega-feature">
-              <img
-                src={getImagePath("/new-season.jpg")}
-                alt="New Season Collection"
-              />
+        <li>
+          <Link to="/sale" onClick={closeMenu}>SALE</Link>
+        </li>
 
-              <h3>New Season Edit</h3>
+        <li>
+          <Link to="/about" onClick={closeMenu}>ABOUT</Link>
+        </li>
 
-              <p>
-                Explore our latest arrivals with premium
-                fabric finishes.
-              </p>
-
-              
-              <Link to="/explore">SHOP NOW →</Link>
-            </div>
-            </div>
-         </li>
-
-        <li className="sale"><Link to="/explore">SALE</Link></li>
-        <li> <Link to="/about">ABOUT</Link></li>
-        <li> <Link to="/contact">CONTACT</Link></li>
+        <li>
+          <Link to="/contact" onClick={closeMenu}>CONTACT</Link>
+        </li>
 
       </ul>
     </nav>
